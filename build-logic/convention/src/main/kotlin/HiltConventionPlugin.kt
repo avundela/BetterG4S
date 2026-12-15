@@ -9,21 +9,21 @@ class HiltConventionPlugin : Plugin<Project> {
         with(target) {
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
-            pluginManager.apply("com.google.devtools.ksp")
+            pluginManager.apply(libs.findPlugin("ksp").get().get().pluginId)
             dependencies {
-                "ksp"(libs.findLibrary("hilt.compiler").get())
+                add("ksp", libs.findLibrary("hilt.compiler").get())
             }
 
             pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
                 dependencies {
-                    "implementation"(libs.findLibrary("hilt.core").get())
+                    add("implementation", libs.findLibrary("hilt.core").get())
                 }
             }
 
             pluginManager.withPlugin("com.android.base") {
                 pluginManager.apply("com.google.dagger.hilt.android")
                 dependencies {
-                    "implementation"(libs.findLibrary("hilt.android").get())
+                    add("implementation", libs.findLibrary("hilt.android").get())
                 }
             }
         }
