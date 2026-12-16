@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Better G4S"
 include(":app")
+include(":core:auth-api")
